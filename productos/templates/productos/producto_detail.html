@@ -1,0 +1,23 @@
+{% extends 'productos/base.html' %}
+
+{% block title %}{{ producto.nombre }}{% endblock %}
+{% block header %}Detalles del Producto{% endblock %}
+
+{% block content %}
+    <a href="{% url 'lista_productos' %}" class="back-link">← Volver a la lista</a>
+    
+    <div class="producto-card">
+        <h2>{{ producto.nombre }}</h2>
+        <hr style="margin: 15px 0; border: none; border-top: 1px solid #ddd;">
+        <p><strong>Descripción:</strong></p>
+        <p>{{ producto.descripcion }}</p>
+        <br>
+        <p class="precio"> ${{ producto.precio }}</p>
+        <p class="stock"> Stock: {{ producto.stock }} unidades</p>
+        
+        <div class="actions">
+            <a href="{% url 'editar_producto' producto.pk %}" class="btn btn-warning"> Editar</a>
+            <a href="{% url 'eliminar_producto' producto.pk %}" class="btn btn-danger"> Eliminar</a>
+        </div>
+    </div>
+{% endblock %}

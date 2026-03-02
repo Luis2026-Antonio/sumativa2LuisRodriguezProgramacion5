@@ -1,0 +1,22 @@
+{% extends 'productos/base.html' %}
+
+{% block title %}Eliminar Producto{% endblock %}
+{% block header %}Eliminar Producto{% endblock %}
+
+{% block content %}
+    <a href="{% url 'lista_productos' %}" class="back-link">← Volver a la lista</a>
+    
+    <div class="confirm-delete">
+        <h2> ¿Estás seguro?</h2>
+        <p>Estás a punto de eliminar el producto: <strong>"{{ object.nombre }}"</strong></p>
+        <p>Esta acción no se puede deshacer.</p>
+        
+        <div class="buttons">
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger"> Sí, Eliminar</button>
+            </form>
+            <a href="{% url 'lista_productos' %}" class="btn">Cancelar</a>
+        </div>
+    </div>
+{% endblock %}
